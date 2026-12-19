@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Special Letter, Just For you</title>
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Instrument+Serif&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--maroon:#2b060b;--maroon2:#4a0e15;--red:#8e0f1d;--cream:#f7e6c4}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(circle at 50% 30%,#4d0c13,var(--maroon) 70%) fixed var(--maroon);color:var(--cream);font:300 14px/1.7 Poppins,system-ui,sans-serif;overflow-x:hidden}
+.script{font-family:Allura,cursive;font-weight:400}
+.serif{font-family:'Instrument Serif',Georgia,serif;font-weight:400;text-transform:uppercase;line-height:1;letter-spacing:.02em}
+.page{max-width:760px;margin:auto;transition:opacity .8s,transform .8s}
+.hide{display:none!important}.out{opacity:0;transform:scale(1.04)}
+#p1{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 16px}
+h1{font-weight:500;font-size:clamp(22px,7vw,32px);line-height:1.2;animation:up 1s both}
+h1 span{display:block;font-size:1.35em}
+.env{position:relative;width:min(92%,420px);margin:34px 0;animation:up 1s .3s both}
+.env>svg{width:100%;display:block}
+.seal{position:absolute;left:50%;top:52%;width:22%;transform:translate(-50%,-50%);border:0;background:none;cursor:pointer;animation:pulse 2s infinite}
+.seal svg{width:100%;display:block}
+.deco{position:absolute;pointer-events:none;filter:drop-shadow(0 4px 5px #0008)}
+.float{animation:float 4s ease-in-out infinite}
+.btn{font:400 14px Poppins,sans-serif;color:var(--cream);background:none;border:1.5px solid var(--cream);border-radius:40px;padding:11px 26px;cursor:pointer;transition:.3s}
+.btn:hover,.btn:active{background:var(--cream);color:var(--red)}
+button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+section{position:relative;padding:28px 18px;overflow-x:clip}
+.r{opacity:0;transform:translateY(40px);transition:opacity 1s,transform 1s}
+.r.on{opacity:1;transform:none}
+.media{position:relative;max-width:560px;margin:auto;background:#6d5a60}
+.media>img{width:100%;height:auto;display:block;filter:brightness(.88)}
+.media>video{width:100%;aspect-ratio:16/11;object-fit:cover;display:block;filter:brightness(.82)}
+.to{text-align:right;font-size:18px;margin-top:26px}
+.to .script{display:block;font-size:40px;line-height:1.1}
+.center{text-align:center}
+.player{position:relative;width:min(84%,440px);margin:26px auto 10px 4%}
+.frame{position:relative;z-index:2;border:3px solid var(--cream);border-radius:14px;padding:8px;background:var(--maroon)}
+.frame iframe{display:block;width:100%;height:152px;border:0;border-radius:12px}
+.vinyl{position:absolute;right:-17%;top:-2%;width:44%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,var(--cream) 0 3%,var(--red) 4% 30%,transparent 31%),repeating-radial-gradient(circle,#111 0 3px,#2c2c2c 4px);animation:spin 6s linear infinite}
+.box{background:#4a1016cc;padding:22px 18px 30px}
+.title{font-size:clamp(30px,9.4vw,58px)}
+.title .script{display:block;text-transform:none;font-size:.9em;margin-top:-6px;padding-left:18%}
+.stamp{float:right;width:88px;margin:-64px 0 8px 8px;transform:rotate(4deg)}
+h3{font-weight:400;font-size:20px;margin:22px 0 8px}
+.just{text-align:justify}
+.cols{display:grid;grid-template-columns:36% 1fr;gap:14px;margin-top:22px;align-items:start}
+.strip{position:relative;background:var(--red);padding:9px 9px 26px;transform:rotate(-3deg)}
+.strip img,.pol img{object-position:55% 22%}
+.strip img{width:100%;aspect-ratio:1;object-fit:cover;display:block;margin-bottom:7px}
+.sign{text-align:right;margin-top:24px;font-size:16px}
+.sign .script{display:block;font-size:34px}
+.collage{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.pol{position:relative;background:var(--red);padding:8px 8px 28px;box-shadow:0 6px 14px #0007}
+.pol img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.wide{grid-column:1/-1;width:84%;justify-self:end;padding-bottom:8px}.wide img{aspect-ratio:4/3}
+.quote{font-family:'Instrument Serif',Georgia,serif;font-size:21px;line-height:1.35;align-self:center;text-align:center}
+.reason-h{display:flex;justify-content:space-between;font-size:clamp(25px,7.6vw,48px)}
+.reasons{display:grid;grid-template-columns:1fr 24% 1fr;gap:6px;align-items:center;margin-top:16px}
+.reasons ul{list-style:none;display:grid;gap:20px}
+.reasons li{background:var(--cream);color:#3a0a10;border-radius:18px;padding:10px 7px;text-align:center;font:400 clamp(10px,2.9vw,14px)/1.45 Poppins,sans-serif;overflow-wrap:anywhere}
+.bouquet{width:150%;margin-left:-25%}
+.end{text-align:center;padding:90px 18px 80px;margin-top:30px;overflow:hidden;background:linear-gradient(32deg,#a30f18 25%,transparent 25.3%),linear-gradient(-32deg,#8a0a13 25%,transparent 25.3%),var(--maroon)}
+.end .script{font-size:34px}
+.end .btn{margin-top:22px}
+@keyframes up{from{opacity:0;transform:translateY(30px)}}
+@keyframes pulse{50%{transform:translate(-50%,-50%) scale(1.08)}}
+@keyframes float{50%{translate:0 -8px}}
+@keyframes spin{to{rotate:360deg}}
+@media (min-width:700px){body{font-size:15px}.cols{grid-template-columns:30% 1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.r{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<main id="p1" class="page">
+  <h1>A Special Letter,<span class="script">Just For you</span></h1>
+  <div class="env">
+    <svg viewBox="0 0 320 220" aria-hidden="true">
+      <rect x="30" y="10" width="260" height="200" rx="5" fill="#850d1b"/>
+      <path d="M30 210L160 105L290 210Z" fill="#961222"/>
+      <path d="M30 12L160 128L290 12Z" fill="#9e1426" stroke="#5c0610" stroke-width="2"/>
+    </svg>
+    <button class="seal" data-open aria-label="Buka surat"></button>
+    <i class="deco float" data-art="white" style="right:-2%;top:2%;width:30%"></i>
+    <i class="deco float" data-art="redf" style="left:-1%;bottom:0;width:23%"></i>
+    <i class="deco float" data-art="fly" style="left:3%;top:4%;width:14%"></i>
+    <i class="deco float" data-art="fly" style="left:9%;bottom:-8%;width:13%;animation-delay:-2s"></i>
+  </div>
+  <button class="btn" data-open>Click wax to open</button>
+</main>
+
+<main id="p2" class="page hide out">
+  <section>
+    <div class="r">
+      <div class="media" id="hero">
+        <i class="deco" data-art="star" style="right:2%;top:4%;width:20%"></i>
+        <i class="deco float" data-art="lily" style="left:-6%;bottom:-16%;width:40%"></i>
+        <i class="deco float" data-art="lily" style="left:12%;bottom:-24%;width:28%;animation-delay:-2s"></i>
+      </div>
+    </div>
+    <p class="to r">for u...<span class="script" data-t="pasangan"></span></p>
+  </section>
+
+  <section>
+    <p class="center r">– Play the music first –</p>
+    <div class="player r">
+      <div class="vinyl"></div>
+      <div class="frame"><iframe title="Timpang – Gloria Jesika" src="https://open.spotify.com/embed/track/1aIJBWbvDQePI6YOwKMeel" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe></div>
+      <i class="deco" data-art="bow" style="left:-9%;top:-22px;width:24%;z-index:3"></i>
+      <i class="deco" data-art="star" style="right:-12%;bottom:-18px;width:14%;z-index:3"></i>
+    </div>
+  </section>
+
+  <section>
+    <div class="box r">
+      <h2 class="title serif">A Letter's<span class="script">For you</span></h2>
+    </div>
+    <div class="box r">
+      <i class="stamp deco" data-art="stamp" style="position:static;display:block"></i>
+      <h3 data-t="sapaan"></h3>
+      <p class="just" data-t="surat1"></p>
+      <div class="cols">
+        <div class="strip">
+          <img data-foto="1" alt="Foto kita 1"><img data-foto="2" alt="Foto kita 2">
+          <i class="deco" data-art="redf" style="left:-26%;top:-26px;width:62%"></i>
+        </div>
+        <p class="just" data-t="surat2"></p>
+      </div>
+      <p class="sign">From Someone Who Once Loved You,<span class="script" data-t="aku"></span></p>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="title serif r" style="width:fit-content">LOOK HOW FAR<span class="script">YOU'VE GROWN</span></h2>
+    <div class="collage">
+      <div class="pol r" style="rotate:-2deg"><img data-foto="3" alt="Cerita kita 1"></div>
+      <div class="pol r" style="rotate:2deg"><img data-foto="4" alt="Cerita kita 2"><i class="deco float" data-art="cherry" style="right:-10px;top:-22px;width:42%"></i></div>
+      <div class="pol wide r"><img data-foto="5" alt="Cerita kita 3"><i class="deco" data-art="camera" style="left:-18%;top:-24px;width:30%;rotate:-12deg"></i></div>
+      <p class="quote r" data-t="kutipan"></p>
+      <div class="pol r" style="rotate:5deg"><img data-foto="6" alt="Cerita kita 4"><i class="deco" data-art="bow" style="left:-20px;bottom:-18px;width:52%"></i></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="reason-h serif r"><span>A FEW THINGS</span><span>TO REMEMBER</span></h2>
+    <div class="reasons">
+      <ul id="left"></ul>
+      <div class="r"><i class="bouquet deco" data-art="bouquet" style="position:static;display:block"></i></div>
+      <ul id="right"></ul>
+    </div>
+  </section>
+
+  <footer class="end">
+    <p class="r">Sampai di sini dulu ya sayang surat kecilnya.<br><span class="script">Thank you</span> for reading it sampai akhir.</p>
+    <button class="btn r" id="again">See you in our next chapter ♡</button>
+  </footer>
+</main>
+
+<script>
+/* ====== UBAH BAGIAN INI ====== */
+const ISI = {
+  pasangan: "Aulia Shafira",
+  aku: "Derlin",
+  sapaan: "Hai, stranger",
+  surat1: "Melihat foto kecilmu ini, aku berharap kamu tidak pernah kehilangan sisi baik dari dirimu yang dulu. Teruslah tumbuh menjadi gadis yang baik, kuat, lembut hatinya, dan selalu punya alasan untuk tersenyum. Semoga semakin dewasa, kamu semakin mengenal dirimu sendiri, berani mengejar apa yang kamu impikan, dan tidak pernah merasa harus menjadi orang lain agar bisa diterima. Jangan biarkan dunia membuatmu kehilangan kebaikan yang ada dalam dirimu. Kamu punya banyak hal indah untuk diperjuangkan, banyak kesempatan untuk diraih, dan masa depan yang masih panjang untuk dijalani. Aku berharap kehidupan selalu memperlakukanmu dengan baik, mempertemukanmu dengan orang-orang yang tulus, serta memberimu kebahagiaan yang pantas kamu dapatkan. Tetaplah menjadi seseorang yang membanggakan, bukan hanya bagi orang lain, tetapi juga bagi dirimu sendiri.",
+  surat2: "Terima kasih sudah pernah menjadi bagian dari cerita hidupku, sudah mau berjalan bersamaku, berbagi cerita, menciptakan kenangan, dan menghadirkan banyak hal yang mungkin tidak akan mudah kulupakan. Meskipun pada akhirnya kita harus berpisah karena kamu memilih seseorang yang lain, aku tetap menghargai semua waktu yang pernah kita lalui. Aku tidak ingin mengubah kenangan baik menjadi kebencian hanya karena akhirnya tidak sesuai dengan harapan. Aku tahu kamu punya pilihan dan jalan hidupmu sendiri, begitu juga aku yang harus belajar menerima dan melanjutkan langkah. Aku percaya kamu adalah gadis yang hebat, punya banyak kelebihan, dan mampu meraih hal-hal besar dalam hidupmu. Jadi, jangan pernah meragukan kemampuanmu, tetap semangat mengejar impian, dan jangan menyerah ketika keadaan terasa sulit. Semoga kamu selalu bahagia, berhasil dalam segala hal yang kamu perjuangkan, dan menemukan ketenangan dalam setiap langkahmu. Jika suatu hari kamu mengingat cerita kita, semoga yang tersisa bukan hanya tentang perpisahan, melainkan juga tentang dua orang yang pernah saling mengenal dan menjadi bagian dari perjalanan hidup masing-masing. Terima kasih untuk semuanya. Jaga dirimu baik-baik, ya",
+  kutipan: "“Lihatlah sejauh apa kamu sudah tumbuh. Gadis kecil yang dulu kini telah menjadi seseorang yang begitu istimewa dengan caranya sendiri. Aku harap kamu tidak pernah kehilangan senyum, kebaikan, dan cahaya dalam dirimu. Teruslah bertumbuh, bermimpi, dan menjadi versi terbaik dari dirimu. Mungkin aku tidak lagi menjadi bagian dari setiap langkahmu, tetapi aku akan selalu berharap kehidupan membawamu menuju banyak hal indah. Kamu pantas mendapatkan kebahagiaan, bukan hanya hari ini, tetapi juga di setiap hari yang akan datang.”",
+  alasan: ["jaga dirimu baik-baik, jangan sedih-sedih lagi ya setelah asing kmu harus lbih bahagia dri pas msih brg aku","pilihl teman yang tulus, yang hadir bukan saat butu kamu doang, tapi juga menghargai dan mendukungmu dalam keadaan apa pun.","jangan terlalu gampang prcya sama org lain skrg banyak org jahat yg bisa bkin lu skit","jaga harga diri kamu ya jgn pernah turunin harga diri kmu","jaga batasan ya jangan smpe kmu terpengaruhi hal buruk"," tumbuh jadi perempuan yang kuat dan bijaksana, kejarlah impianmu, dan jangan pernah lupa bahwa kamu pantas mendapatkan kehidupan yang bahagia"]
+};
+/* Foto: simpan di folder foto/ dengan nama 1.jpg sampai 6.jpg.
+   Foto/video besar: foto/hero.jpg, atau isi VIDEO = "foto/hero.mp4" */
+const VIDEO = "";
+/* ============================= */
+
+const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
+const svg = (vb, body) => `<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${body}</svg>`;
+const ring = (n, shape) => [...Array(n)].map((_, i) => `<g transform="rotate(${i * 360 / n})">${shape}</g>`).join("");
+const bloom = (fill, vein) => svg("-52 -52 104 104",
+  ring(5, `<path d="M0 0C-28-14-22-48 0-50C22-48 28-14 0 0Z" fill="${fill}" stroke="#0002"/><path d="M0-6V-34" stroke="${vein}" stroke-width="3" stroke-linecap="round"/>`) +
+  `<circle r="7" fill="#e8b445"/>`);
+const tulip = (x, y, a) => `<g transform="translate(${x} ${y}) rotate(${a})"><path d="M-15-4C-18-30-8-28-6-20Q0-38 6-20C8-28 18-30 15-4Q10 16 0 16T-15-4Z" fill="#b3142a" stroke="#6d0714"/></g>`;
+const ART = {
+  white: bloom("#fbf6ee", "#d9cbb4"),
+  redf: bloom("#a81527", "#6d0714"),
+  lily: svg("-52 -52 104 104", ring(6, `<path d="M0 0Q-17-26 0-50Q17-26 0 0Z" fill="#fdeee9" stroke="#c9949a"/><path d="M0-4Q-6-22 0-40Q6-22 0-4Z" fill="#a81f3a"/>`) + ring(3, `<path d="M0 0L4-24" stroke="#e0a83c" stroke-width="2"/><circle cx="4" cy="-25" r="3" fill="#7a3b10"/>`)),
+  fly: svg("0 0 60 50", `<path d="M30 25C20-4-4 2 6 22Q10 30 30 27C6 30 12 54 26 44Z M30 25C40-4 64 2 54 22Q50 30 30 27C54 30 48 54 34 44Z" fill="#f7e6c4" stroke="#b98f5a"/><path d="M30 14V42M30 16L23 5M30 16L37 5" stroke="#5a3418" stroke-width="2" fill="none"/>`),
+  star: svg("0 0 60 60", `<path d="M30 0Q33 27 60 30Q33 33 30 60Q27 33 0 30Q27 27 30 0Z" fill="#7c0c19" stroke="#f7e6c4"/>`),
+  bow: svg("0 0 100 90", `<path d="M50 30C20 0 0 14 8 32S36 40 50 30C80 0 100 14 92 32S64 40 50 30ZM48 32L24 84L36 78L42 88L54 34ZM52 32L76 84L64 78L58 88L46 34Z" fill="#a40f20" stroke="#60040e" stroke-width="1.5"/><circle cx="50" cy="31" r="8" fill="#8a0a18"/>`),
+  stamp: svg("0 0 90 110", `<rect x="3" y="3" width="84" height="104" fill="#f7e6c4" stroke="#2b060b" stroke-width="6" stroke-dasharray="0 9" stroke-linecap="round"/><rect x="11" y="11" width="68" height="88" fill="#a40f20"/><path d="M45 82C-4 50 20 14 45 36C70 14 94 50 45 82Z" fill="#f7e6c4"/><text x="45" y="55" text-anchor="middle" font-family="Allura,cursive" font-size="22" fill="#a40f20">Love</text>`),
+  cherry: svg("0 0 80 80", `<path d="M22 54Q28 20 52 8Q48 34 58 56" stroke="#5f7a35" stroke-width="3" fill="none"/><circle cx="22" cy="60" r="16" fill="#a40f20"/><circle cx="58" cy="62" r="16" fill="#8a0a18"/><circle cx="17" cy="54" r="4" fill="#fff8"/><circle cx="53" cy="56" r="4" fill="#fff8"/>`),
+  camera: svg("0 0 100 70", `<path d="M26 14L32 4H60L66 14Z" fill="#777"/><rect x="4" y="12" width="92" height="56" rx="8" fill="#c9c4bb"/><rect x="4" y="26" width="92" height="30" fill="#2a2a2a"/><circle cx="50" cy="42" r="21" fill="#ddd"/><circle cx="50" cy="42" r="15" fill="#111"/><circle cx="44" cy="36" r="4" fill="#9cf8"/><rect x="72" y="16" width="16" height="7" fill="#a40f20"/>`),
+  bouquet: svg("0 0 160 230", `<g stroke="#4f6b2f" stroke-width="4" fill="none">${[[40,55],[62,32],[88,24],[113,40],[128,70],[34,88],[78,62],[104,82]].map(p => `<path d="M80 165L${p}"/>`).join("")}<path d="M76 160L56 220M80 160V224M84 160L104 220"/></g><path d="M80 170Q20 130 22 100Q62 125 80 170Q100 120 142 102Q138 140 80 170Z" fill="#5f7a35"/>${[[40,55,-32],[62,32,-14],[88,24,4],[113,40,22],[128,70,38],[34,88,-40],[78,62,-4],[104,82,18]].map(p => tulip(...p)).join("")}<path d="M80 160C50 135 20 150 34 168S66 170 80 160C110 135 140 150 126 168S94 170 80 160ZM78 162L52 212L68 206L84 164ZM82 162L108 212L92 206L76 164Z" fill="#7c0c19" stroke="#c0283a"/>`)
+};
+$$("[data-art]").forEach(e => e.innerHTML = ART[e.dataset.art]);
+$(".seal").innerHTML = svg("0 0 100 100", `<defs><radialGradient id="g" cx=".35" cy=".3"><stop stop-color="#ffe59a"/><stop offset="1" stop-color="#b57914"/></radialGradient></defs><path d="M50 3C68 2 74 13 86 19S99 41 95 54S88 82 70 90S38 99 25 88S2 66 5 49S12 21 27 13S39 4 50 3Z" fill="url(#g)"/><circle cx="50" cy="50" r="28" fill="none" stroke="#9a6410" stroke-width="3"/><path d="M50 66C22 49 37 28 50 43C63 28 78 49 50 66Z" fill="#a8701a"/>`);
+
+$$("[data-t]").forEach(e => e.textContent = ISI[e.dataset.t]);
+ISI.alasan.forEach((t, i) => {
+  const li = document.createElement("li");
+  li.className = "r"; li.textContent = t; li.style.transitionDelay = (i % 3) * .2 + "s";
+  $(i < 3 ? "#left" : "#right").append(li);
+});
+
+const kosong = label => "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice"><rect width="400" height="400" fill="#c9a9a6"/><path d="M200 255C100 190 150 110 200 160C250 110 300 190 200 255Z" fill="#8e0f1d"/><text x="200" y="300" text-anchor="middle" font-family="sans-serif" font-size="24" fill="#4a0e15">${label}</text></svg>`);
+function pasang(img, nama) {
+  img.onerror = () => { img.onerror = null; img.src = kosong("foto/" + nama); };
+  img.src = "foto/" + nama;
+}
+$$("[data-foto]").forEach(i => pasang(i, i.dataset.foto + ".jpg"));
+const media = document.createElement(VIDEO ? "video" : "img");
+if (VIDEO) Object.assign(media, {src: VIDEO, muted: true, loop: true, autoplay: true, playsInline: true});
+else { media.alt = "Foto utama"; pasang(media, "hero.jpg"); }
+$("#hero").prepend(media);
+
+const io = new IntersectionObserver(list => list.forEach(x => {
+  if (x.isIntersecting) { x.target.classList.add("on"); io.unobserve(x.target); }
+}), {threshold: .15});
+
+let sibuk = false;
+function pindah(dari, ke, setelah) {
+  if (sibuk) return;
+  sibuk = true;
+  dari.classList.add("out");
+  setTimeout(() => {
+    dari.classList.add("hide"); ke.classList.remove("hide");
+    scrollTo(0, 0);
+    void ke.offsetWidth;
+    ke.classList.remove("out");
+    setelah && setelah();
+    sibuk = false;
+  }, 800);
+}
+$$("[data-open]").forEach(b => b.onclick = () => pindah($("#p1"), $("#p2"), () => $$("#p2 .r").forEach(e => io.observe(e))));
+$("#again").onclick = () => pindah($("#p2"), $("#p1"));
+</script>
+</body>
+</html>
